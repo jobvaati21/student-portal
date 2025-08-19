@@ -1,0 +1,36 @@
+.logo {
+  width: 400px;            /* default size */
+  max-width: 300%;         /* prevents overflow on small screens */
+  height: auto;            /* keeps proportions */
+  display: block;          
+  margin: 20px auto;       
+  object-fit: contain;     
+  cursor: pointer;         
+  transition: transform 0.3s ease; /* optional smooth hover effect */
+}
+
+.logo:hover {
+  transform: scale(2.05);   /* optional slight zoom on hover */
+}
+
+/* Adjust size on smaller screens */
+@media (max-width: 600px) {
+  .logo {
+    width: 400px;          /* slightly smaller on mobile */
+  }
+}
+
+@media (max-width: 400px) {
+  .logo {
+    width: 400px;          /* even smaller on very small screens */
+  }
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+
+  background: url('pic/university-bg.jpg') no-repeat center center fixed;
+  background-size: cover;       /* makes sure the image covers the entire page */
+  background-attachment: fixed; /* keeps background fixed when scrolling */
+}

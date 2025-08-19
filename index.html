@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBSTAR University Student Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* -------- LOGIN PAGE -------- */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #004080;
+            color: white;
+        }
+
+        .login-box {
+            background: white;
+            color: #333;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-box img {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background: #004080;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-box a {
+            display: block;
+            margin-top: 10px;
+            color: #004080;
+            text-decoration: none;
+        }
+
+        /* -------- DASHBOARD -------- */
+        .dashboard {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            background: #004080;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .dashboard-header img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .dashboard-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            background: #333;
+            width: 250px;
+            color: white;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar button {
+            background: none;
+            color: white;
+            border: none;
+            text-align: left;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+
+        .sidebar button:hover, .sidebar button.active {
+            background: #004080;
+        }
+
+        .content {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .content h3 {
+            margin-bottom: 15px;
+            color: #004080;
+        }
+
+        .content form input, 
+        .content form select, 
+        .content form textarea,
+        .content form button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .content form button {
+            background: #004080;
+            color: white;
+            border: none;
+        }
+
+        /* -------- Responsive -------- */
+        @media (max-width: 768px) {
+            .dashboard-body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                overflow-x: auto;
+            }
+            .sidebar button {
+                flex: 1 0 45%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-container" id="loginPage">
+    <div class="login-box">
+        
+        <!-- University Logo Section -->
+<div class="university-logo">
+     <img src="pic/logo.png" class="logo">
+</div>
+      
+        <h2>Student Login</h2>
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button onclick="login()">Sign In</button>
+        <a href="#">Forgot Password?</a>
+    </div>
+</div>
+<style>
+  html, body {
+    height: 100%;           /* ensure full height coverage */
+    margin: 0;
+    padding: 0;
+  }
+
+  .login-container {
+    min-height: 100vh; /* fill full page height */
+    display: flex;
+    justify-content: center; /* center horizontally */
+    align-items: center;     /* center vertically */
+    font-family: Arial, sans-serif;
+
+    /* Default background image settings */
+    background: url('pic/bg.png') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .login-box {
+    width: 350px;
+    max-width: 90%; /* prevents overflow on small screens */
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+  }
+
+  /* For mobile devices, change to scroll */
+  @media (max-width: 768px) {
+    .login-container {
+      background-attachment: scroll; /* no fixed background on mobile */
+    }
+    .login-box {
+      padding: 20px;
+    }
+    .login-box h2 {
+      font-size: 1.2rem;
+    }
+    .login-box input,
+    .login-box button {
+      font-size: 0.9rem;
+      padding: 8px;
+    }
+  }
+</style>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+    <div class="dashboard-header">
+        <!-- University Logo Section -->
+<div class="university-logo">
+   <img src="pic/logo.png" class="logo">
+</div>
+      
+        <h2>WEBSTAR University Student Dashboard</h2>
+    </div>
+    <div class="dashboard-body">
+        <div class="sidebar" id="menu">
+            <button onclick="showSection('news')" class="active">News & Events</button>
+            <button onclick="showSection('messages')">Messages</button>
+            <button onclick="showSection('reporting')">Admission - Reporting</button>
+            <button onclick="showSection('hostel')">Hostel Booking</button>
+            <button onclick="showSection('clearance')">Clearance</button>
+            <button onclick="showSection('deferment')">Deferment</button>
+            <button onclick="showSection('units')">Units/Curriculum</button>
+            <button onclick="showSection('examCard')">Exam Card</button>
+            <button onclick="showSection('progress')">Progress Report</button>
+            <button onclick="showSection('repository')">Repository</button>
+            <button onclick="showSection('fees')">Fees</button>
+            <button onclick="showSection('timetable')">Timetable</button>
+            <button onclick="showSection('survey')">Survey</button>
+            <button onclick="showSection('evaluation')">Course Evaluation</button>
+            <button onclick="showSection('complaints')">Complaints</button>
+            <button onclick="showSection('faqs')">FAQs</button>
+            <button onclick="showSection('assistant')">Virtual Assistant</button>
+        </div>
+        <div class="content" id="content">
+            <!-- Dynamic Content Loads Here -->
+            <h3>Welcome to your dashboard</h3>
+            <p>Select an item from the menu to view or fill details.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function login() {
+    // Simple static login for demo
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if(user && pass){
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'flex';
+    } else {
+        alert('Please enter username and password.');
+    }
+}
+
+function showSection(section) {
+    // Update active menu
+    document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Load content dynamically
+    const content = document.getElementById('content');
+    switch(section){
+        case 'reporting':
+            content.innerHTML = `
+                <h3>Admission - Reporting</h3>
+                <form>
+                    <input type="text" placeholder="Admission Number" required>
+                    <input type="text" placeholder="Term Reported" required>
+                    <input type="number" placeholder="Year" required>
+                    <input type="datetime-local" required>
+                    <button type="submit">Submit Reporting</button>
+                </form>`;
+            break;
+            case 'hostel':
+    content.innerHTML = `
+        <h3>Hostel Booking</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <select required>
+                <option value="">Select Hostel</option>
+                <option value="Hall A">Hall A</option>
+                <option value="Hall B">Hall B</option>
+                <option value="Hall C">Hall C</option>
+            </select>
+            <select required>
+                <option value="">Room Type</option>
+                <option value="Single">Single Room</option>
+                <option value="Double">Double Room</option>
+                <option value="Shared">Shared Room</option>
+            </select>
+            <input type="date" placeholder="Booking Start Date" required>
+            <input type="date" placeholder="Booking End Date" required>
+            <button type="submit">Book Hostel</button>
+        </form>`;
+    break;
+            
+        case 'clearance':
+            content.innerHTML = `
+                <h3>Clearance Form</h3>
+                <form>
+                    <input type="text" placeholder="Student Name" required>
+                    <input type="text" placeholder="Admission Number" required>
+                    <textarea placeholder="Clearance Details"></textarea>
+                    <button type="submit">Submit Clearance</button>
+                </form>`;
+            break;
+        case 'fees':
+            content.innerHTML = `
+                <h3>Fees Payment</h3>
+                <form>
+                    <input type="text" placeholder="Student Name" required>
+                    <input type="text" placeholder="Admission Number" required>
+                    <input type="number" placeholder="Amount Paid" required>
+                    <button type="submit">Submit Fees</button>
+                </form>`;
+            break;
+        case 'units':
+            content.innerHTML = `
+                <h3>Units / Curriculum</h3>
+                <form>
+                    <input type="text" placeholder="Unit Code" required>
+                    <input type="text" placeholder="Unit Title" required>
+                    <input type="number" placeholder="Credit Hours" required>
+                    <button type="submit">Add Unit</button>
+                </form>`;
+            break;
+            case 'examCard':
+    content.innerHTML = `
+        <h3>Exam Card</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            <input type="text" placeholder="Semester" required>
+            <h4>Unit Details</h4>
+            <input type="text" placeholder="Unit Code" required>
+            <input type="text" placeholder="Unit Title" required>
+            <input type="text" placeholder="Lecturer Name" required>
+            <button type="submit">Generate Exam Card</button>
+        </form>`;
+    break;
+       
+        case 'news-events':
+    content.innerHTML = `
+        <h3>News & Events</h3>
+        <p>Stay updated with the latest announcements, activities, and opportunities within the university.</p>
+        
+        <div class="news-list">
+            <div class="news-item">
+                <h4>Semester Opening Ceremony</h4>
+                <p><strong>Date:</strong> 2nd September 2025</p>
+                <p><strong>Venue:</strong> Main Auditorium</p>
+                <p>Join us for the official opening of the new semester with keynote speakers, music, and refreshments.</p>
+            </div>
+            
+            <div class="news-item">
+                <h4>Career Fair 2025</h4>
+                <p><strong>Date:</strong> 15th October 2025</p>
+                <p><strong>Venue:</strong> Student Center Hall</p>
+                <p>Meet potential employers, discover internships, and attend career development workshops.</p>
+            </div>
+
+            <div class="news-item">
+                <h4>ICT Hackathon Challenge</h4>
+                <p><strong>Date:</strong> 10th November 2025</p>
+                <p><strong>Venue:</strong> Innovation Hub</p>
+                <p>Showcase your coding skills, form teams, and win prizes while solving real-world tech problems.</p>
+            </div>
+        </div>
+
+        <p><em>More updates will be posted as events are scheduled. Check back regularly!</em></p>`;
+    break;
+        case 'messages':
+    content.innerHTML = `
+        <h3>Student Messages</h3>
+        <p>Check your messages from lecturers, administration, and other students. You can also send messages directly.</p>
+        
+        <div class="messages-section">
+            <h4>Inbox</h4>
+            <div class="message-list">
+                <div class="message-item">
+                    <p><strong>From:</strong> Admin Office</p>
+                    <p><strong>Subject:</strong> Fee Payment Reminder</p>
+                    <p>Please clear your outstanding fees by 30th August to avoid late penalties.</p>
+                </div>
+                <div class="message-item">
+                    <p><strong>From:</strong> Lecturer - Mr. Odhiambo</p>
+                    <p><strong>Subject:</strong> Class Reschedule</p>
+                    <p>Today's Computer Networks class has been moved to 3 PM in Lab 2.</p>
+                </div>
+            </div>
+
+            <h4>Send a Message</h4>
+            <form class="message-form">
+                <label for="recipient">Recipient:</label>
+                <input type="text" id="recipient" name="recipient" placeholder="Enter recipient name or ID" required>
+
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" placeholder="Enter subject" required>
+
+                <label for="message-body">Message:</label>
+                <textarea id="message-body" name="message-body" rows="4" placeholder="Write your message here..." required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>`;
+    break;
+        case 'deferment':
+            content.innerHTML = `
+                <h3>Deferment Request</h3>
+                <form>
+                    <input type="text" placeholder="Student Name" required>
+                    <input type="text" placeholder="Admission Number" required>
+                    <textarea placeholder="Reason for Deferment"></textarea>
+                    <button type="submit">Submit Deferment</button>
+                </form>`;
+            break;
+            case 'progress':
+    content.innerHTML = `
+        <h3>Progress Report</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            <input type="text" placeholder="Semester" required>
+            <h4>Unit Performance</h4>
+            <input type="text" placeholder="Unit Code" required>
+            <input type="text" placeholder="Unit Title" required>
+            <input type="text" placeholder="Grade (e.g. A, B+)" required>
+            <input type="number" step="0.01" placeholder="GPA (optional)">
+            <textarea placeholder="Lecturer's Comments"></textarea>
+            <button type="submit">Submit Progress Report</button>
+        </form>`;
+    break;
+    case 'repository':
+    content.innerHTML = `
+        <h3>Repository</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <select required>
+                <option value="">Select File Type</option>
+                <option value="Lecture Notes">Lecture Notes</option>
+                <option value="Past Papers">Past Papers</option>
+                <option value="Assignments">Assignments</option>
+                <option value="Projects">Projects</option>
+            </select>
+            <input type="text" placeholder="Course / Unit Title" required>
+            <input type="file" required>
+            <button type="submit">Upload to Repository</button>
+        </form>
+        <h4>Available Resources</h4>
+        <p>Uploaded files and academic resources will appear here.</p>`;
+    break;
+    case 'timetable':
+    content.innerHTML = `
+        <h3>Student Timetable</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            <input type="text" placeholder="Semester" required>
+            <h4>Class Schedule</h4>
+            <input type="text" placeholder="Day (e.g. Monday)" required>
+            <input type="text" placeholder="Unit Title" required>
+            <input type="time" placeholder="Start Time" required>
+            <input type="time" placeholder="End Time" required>
+            <input type="text" placeholder="Venue / Room" required>
+            <input type="text" placeholder="Lecturer Name" required>
+            <button type="submit">Save Timetable</button>
+        </form>
+        <h4>View Saved Timetable</h4>
+        <p>Uploaded or saved timetable details will appear here.</p>`;
+    break;
+       case 'survey':
+    content.innerHTML = `
+        <h3>Student Survey</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            
+            <h4>Survey Questions</h4>
+            <label>How satisfied are you with the learning resources?</label>
+            <select required>
+                <option value="">Select Rating</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+            
+            <label>How do you rate the lecturers' teaching methods?</label>
+            <select required>
+                <option value="">Select Rating</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+            
+            <label>What improvements would you suggest?</label>
+            <textarea placeholder="Your suggestions..."></textarea>
+            
+            <button type="submit">Submit Survey</button>
+        </form>
+        <h4>Survey Results</h4>
+        <p>Submitted responses will be displayed here (or processed in backend).</p>`;
+    break;
+       case 'evaluation':
+    content.innerHTML = `
+        <h3>Course Evaluation</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            <input type="text" placeholder="Unit Title" required>
+            <input type="text" placeholder="Lecturer Name" required>
+            
+            <h4>Evaluation Criteria</h4>
+            <label>How do you rate the course content?</label>
+            <select required>
+                <option value="">Select Rating</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+            
+            <label>How do you rate the lecturer's delivery?</label>
+            <select required>
+                <option value="">Select Rating</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+            
+            <label>How relevant were the learning materials?</label>
+            <select required>
+                <option value="">Select Rating</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+            
+            <label>Additional Comments</label>
+            <textarea placeholder="Write your feedback..."></textarea>
+            
+            <button type="submit">Submit Evaluation</button>
+        </form>
+        <h4>Evaluation Results</h4>
+        <p>Submitted evaluations will appear here (or be processed in backend).</p>`;
+    break;
+        case 'complaints':
+    content.innerHTML = `
+        <h3>Student Complaints</h3>
+        <form>
+            <input type="text" placeholder="Student Name" required>
+            <input type="text" placeholder="Admission Number" required>
+            <input type="text" placeholder="Course / Program" required>
+            <select required>
+                <option value="">Select Complaint Type</option>
+                <option value="Academic">Academic</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Fees">Fees</option>
+                <option value="Administration">Administration</option>
+                <option value="Other">Other</option>
+            </select>
+            <textarea placeholder="Enter complaint details" required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+        <h4>Complaint Status</h4>
+        <p>Submitted complaints will appear here (or be processed by backend).</p>`;
+    break;
+        case 'faqs':
+    content.innerHTML = `
+        <h3>Student FAQs (Frequently Asked Questions)</h3>
+        <div class="faq-item">
+            <h4>1. How do I register for my units?</h4>
+            <p>Go to the "Units" section in your dashboard and select the units for the current semester. Make sure to submit before the deadline.</p>
+        </div>
+        <div class="faq-item">
+            <h4>2. Where can I download my exam card?</h4>
+            <p>Your exam card will appear under the "Exam Card" section after fee clearance and unit registration.</p>
+        </div>
+        <div class="faq-item">
+            <h4>3. How do I book a hostel?</h4>
+            <p>Navigate to the "Hostel Booking" section, fill out your details, and submit your request. Confirmation will be sent via email.</p>
+        </div>
+        <div class="faq-item">
+            <h4>4. Who do I contact if I have complaints?</h4>
+            <p>Submit your complaint in the "Complaints" section. The Dean of Students will review it and respond within 3 business days.</p>
+        </div>
+        <div class="faq-item">
+            <h4>5. How can I view my progress report?</h4>
+            <p>Check the "Progress Report" section to see your academic performance for each semester.</p>
+        </div>
+        <div class="faq-item">
+            <h4>6. How do I get help if I forget my portal password?</h4>
+            <p>Use the "Password Recovery" feature on the login page to reset your password securely.</p>
+        </div>
+        <h4>Didn't find your answer?</h4>
+        <p>Reach out via the "Messages" section or email the support office directly.</p>`;
+    break;
+       case 'virtual-assistant':
+    content.innerHTML = `
+        <h3>Student Virtual Assistant</h3>
+        <p>Welcome! I can help you with common questions about registration, exams, hostels, and more.</p>
+        
+        <div class="assistant-faq">
+            <h4>Quick Help Topics</h4>
+            <ul>
+                <li><strong>Registration:</strong> How do I register for my units?</li>
+                <li><strong>Exams:</strong> Where do I download my exam card?</li>
+                <li><strong>Hostels:</strong> How do I book accommodation?</li>
+                <li><strong>Fees:</strong> How do I confirm if I have cleared my fees?</li>
+                <li><strong>Complaints:</strong> Who handles complaints?</li>
+            </ul>
+            <p>Click a topic above for instant answers (interactive version coming soon!).</p>
+        </div>
+
+        <div class="assistant-chat">
+            <h4>Ask the Assistant</h4>
+            <form>
+                <label for="student-question">Type your question:</label>
+                <textarea id="student-question" name="student-question" placeholder="e.g., When is the next semester starting?" required></textarea>
+                <button type="submit">Ask</button>
+            </form>
+            <p><em>The assistant will provide responses within your dashboard or via email if needed.</em></p>
+        </div>`;
+    break;
+        default:
+            content.innerHTML = `<h3>Welcome</h3><p>Select an item from the menu.</p>`;
+    }
+}
+</script>
+
+</body>
+</html>
